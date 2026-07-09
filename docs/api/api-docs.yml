@@ -82,3 +82,36 @@ paths:
           description: コメントが正常に削除されました
         '404':
           description: コメントが見つかりません
+
+  /register/step-one:
+    post:
+      summary: "会員登録（ステップ1：メール送信）"
+      description: "メールアドレスを登録し、認証トークンを送信します。"
+      tags:
+        - Auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+              properties:
+                email:
+                  type: string
+                  format: email
+                  example: "test@example.com"
+      responses:
+        '200':
+          description: "成功"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "トークンをメールで送信しました。Mailpitを確認してください。"
+        '422':
+          description: "バリデーションエラー（無効な形式、または登録済みのメールアドレス）"
