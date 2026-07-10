@@ -115,3 +115,47 @@ paths:
                     example: "トークンをメールで送信しました。Mailpitを確認してください。"
         '422':
           description: "バリデーションエラー（無効な形式、または登録済みのメールアドレス）"
+
+  /register/step-two:
+    post:
+      summary: "会員登録（ステップ2：本登録）"
+      description: "メールアドレス、トークン、パスワードを送信して本登録を完了します。"
+      tags:
+        - Auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - token
+                - password
+              properties:
+                email:
+                  type: string
+                  format: email
+                  example: "test@example.com"
+                token:
+                  type: string
+                  example: "your-32-character-token-here"
+                password:
+                  type: string
+                  format: password
+                  example: "securepassword123"
+      responses:
+        '201':
+          description: "本登録成功"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "本登録が完了しました。"
+        '400':
+          description: "無効なトークン、または有効期限切れ"
+        '422':
+          description: "バリデーションエラー"

@@ -15,3 +15,4 @@ Route::delete('/comments/{comment}', [CommentController::class, 'destroy']);
 Route::put('/comments/{comment}', [CommentController::class, 'update']);
 
 Route::post('/register/step-one', [AuthController::class, 'registerStepOne']);
+Route::post('/register/step-two', [AuthController::class, 'registerStepTwo']);
